@@ -74,7 +74,10 @@
             </div>
             <div class="form-row">
               <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+              <div class="phone-input-group">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="phone" name="phone" placeholder="98765 43210" required>
+              </div>
             </div>
           </div>
 
@@ -229,5 +232,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="phone-codes.js" defer></script>
 </body>
 </html>

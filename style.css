@@ -1795,6 +1795,42 @@ body.modal-open{ overflow: hidden; }
 }
 .phone-input-group input:focus{ outline: none; }
 .phone-input-group:focus-within{ border-color: var(--pine); }
+.phone-input-group .phone-cc-btn{
+  display:flex; align-items:center; gap:6px;
+  padding: 0 10px 0 12px;
+  font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; color: var(--ink-soft);
+  background: var(--sand); border: none; border-right: 1.5px solid var(--line);
+  cursor: pointer; flex-shrink: 0;
+}
+.phone-input-group .phone-cc-btn:hover{ background: #e9dcc6; }
+.phone-input-group .phone-cc-btn:focus-visible{ outline: 2px solid var(--pine); outline-offset: -2px; }
+.phone-cc-flag{ font-size: 1.05rem; line-height: 1; }
+
+.phone-cc-list{
+  position: fixed; z-index: 100000;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(32,29,24,0.18);
+  padding: 8px; font-family: var(--font-body);
+}
+.phone-cc-list .phone-cc-search{
+  width: 100%; box-sizing: border-box;
+  padding: 9px 12px; margin-bottom: 6px;
+  border: 1.5px solid var(--line); border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.9rem; color: var(--ink); background: var(--cream);
+}
+.phone-cc-list .phone-cc-search:focus{ outline: none; border-color: var(--pine); }
+.phone-cc-list ul{ list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.phone-cc-list li{
+  display:flex; align-items:center; gap: 10px;
+  padding: 8px 10px; border-radius: 6px;
+  font-size: 0.88rem; color: var(--ink); cursor: pointer;
+}
+.phone-cc-list li:hover{ background: var(--sand); }
+.phone-cc-list li[aria-selected="true"]{ background: rgba(46,134,171,0.12); font-weight: 600; }
+.phone-cc-list .phone-cc-name{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-cc-list .phone-cc-dial{ color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.phone-cc-list .phone-cc-empty{ color: var(--ink-soft); cursor: default; }
+.phone-cc-list .phone-cc-empty:hover{ background: transparent; }
 
 .consent-row{
   display:flex; gap: 10px; align-items: flex-start;
@@ -1832,6 +1868,7 @@ body.modal-open{ overflow: hidden; }
   .modal-body{ padding: 26px 16px 20px; }
   .modal-close{ top: 12px; right: 12px; }
   .phone-input-group .phone-prefix{ padding: 0 9px; font-size: 0.85rem; }
+  .phone-input-group .phone-cc-btn{ padding: 0 7px 0 9px; font-size: 0.82rem; gap: 4px; }
   .phone-input-group input{ padding: 10px 12px; font-size: 0.88rem; }
 }
 
