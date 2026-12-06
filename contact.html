@@ -57,16 +57,15 @@
   <section class="contact-section" id="contact-form">
     <div class="wrap contact-grid">
 
-      <!--
-        FORM: this is a front-end only form with no submission handler wired up yet.
-        Point the form's action at your backend endpoint, or connect a service like
-        Formspree / Web3Forms / WhatsApp click-to-chat before going live.
-      -->
       <div class="contact-form">
         <h3>Send Us A Message</h3>
         <p class="contact-form-lede">Tell us a bit about your parents' situation and what worries you most — no detail is too small.</p>
 
-        <form action="#" method="POST">
+        <form id="contactForm" action="https://formsubmit.co/ajax/support@siddhieldercare.com" method="POST">
+          <input type="hidden" name="_subject" value="New Contact Page Message — SIDDHI ElderCare">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-two-col">
             <div class="form-row">
               <label for="name">Your Name</label>
@@ -108,7 +107,13 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <p class="form-note">We typically respond within a few hours, every day of the week.</p>
+          <p class="modal-error" id="contactError">Something went wrong sending your message — please call us directly at <a href="tel:+918369180832">8369 180 832</a> instead.</p>
         </form>
+        <div class="modal-success" id="contactSuccess">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5 10.5 15 16 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Thank You!</h3>
+          <p>A care coordinator will contact you shortly.</p>
+        </div>
       </div>
 
       <div class="contact-info">

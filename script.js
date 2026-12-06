@@ -114,7 +114,7 @@ if (!prefersReduced && 'IntersectionObserver' in window) {
   const closeBtn = modal.querySelector('.modal-close');
   const form = modal.querySelector('.modal-form');
   const successEl = modal.querySelector('.modal-success');
-  const errorEl = modal.querySelector('.modal-error');
+  let errorEl = modal.querySelector('.modal-error');
   const openers = document.querySelectorAll('.js-open-consult');
 
   function openModal() {
@@ -176,12 +176,20 @@ if (!prefersReduced && 'IntersectionObserver' in window) {
           if (!res.ok) throw new Error('Request failed');
           return res.json();
         })
-        .then(() => {
+        .then((data) => {
+          // FormSubmit can answer HTTP 200 with {"success":"false"} — treat that as a failure.
+          if (data && String(data.success) === 'false') throw new Error(data.message || 'Rejected');
           form.classList.add('is-hidden');
           if (successEl) successEl.classList.add('is-visible');
         })
         .catch(() => {
-          if (errorEl) errorEl.classList.add('is-visible');
+          if (!errorEl) {
+            errorEl = document.createElement('p');
+            errorEl.className = 'modal-error';
+            errorEl.innerHTML = 'Something went wrong sending your details — please call us directly at <a href="tel:+918369180832">8369 180 832</a> instead.';
+            form.appendChild(errorEl);
+          }
+          errorEl.classList.add('is-visible');
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalLabel;
@@ -247,5 +255,41 @@ if (!prefersReduced && 'IntersectionObserver' in window) {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeFab();
+  });
+})();
+// ============================================
+// Contact page form — posts to FormSubmit (same inbox as the consultation modal)
+// ============================================
+(function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const successEl = document.getElementById('contactSuccess');
+  const errorEl = document.getElementById('contactError');
+  const btn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (errorEl) errorEl.classList.remove('is-visible');
+    const label = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Request failed');
+        return res.json();
+      })
+      .then((data) => {
+        if (data && String(data.success) === 'false') throw new Error(data.message || 'Rejected');
+        form.style.display = 'none';
+        if (successEl) successEl.classList.add('is-visible');
+      })
+      .catch(() => {
+        if (errorEl) errorEl.classList.add('is-visible');
+        if (btn) { btn.disabled = false; btn.innerHTML = label; }
+      });
   });
 })();
