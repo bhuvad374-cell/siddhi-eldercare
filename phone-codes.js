@@ -236,7 +236,10 @@
 
     // Forms reset after success/new open: keep hidden value in step.
     const form = group.closest('form');
-    if (form) form.addEventListener('reset', function () { setTimeout(sync, 0); });
+    if (form) form.addEventListener('reset', function () {
+      current = COUNTRIES.find(function (c) { return c.iso === DEFAULT_ISO; });
+      setTimeout(render, 0);
+    });
 
     render();
   }

@@ -124,6 +124,12 @@ if (!prefersReduced && 'IntersectionObserver' in window) {
     if (form) {
       form.classList.remove('is-hidden');
       form.reset();
+      // a successful send leaves the button disabled on "Sending…" — restore it
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = false;
+        if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+      }
     }
     if (successEl) successEl.classList.remove('is-visible');
     if (errorEl) errorEl.classList.remove('is-visible');
@@ -160,6 +166,7 @@ if (!prefersReduced && 'IntersectionObserver' in window) {
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalLabel = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn && !submitBtn.dataset.label) submitBtn.dataset.label = originalLabel;
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
