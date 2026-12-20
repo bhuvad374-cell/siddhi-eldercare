@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const cheerio = require('cheerio');
-const { renderTestimonials } = require('../lib/testimonials');
+const { renderTestimonials, renderHomeTestimonials } = require('../lib/testimonials');
 const { renderPlanCards, renderAddonCards } = require('../lib/plans');
 
 const ROOT = path.join(__dirname, '..');
@@ -136,3 +136,29 @@ function renderPlansPage() {
 }
 
 renderPlansPage();
+
+// ---------------------------------------------------------------------------
+// index.html — a short strip of reviews (first 3 visible) from
+// content/testimonials.json, between HOME-TESTIMONIALS markers.
+// ---------------------------------------------------------------------------
+function renderHomeTestimonialsStrip() {
+  const htmlPath = path.join(ROOT, 'index.html');
+  const jsonPath = path.join(ROOT, 'content', 'testimonials.json');
+  if (!fs.existsSync(htmlPath) || !fs.existsSync(jsonPath)) return;
+  const START = '<!-- HOME-TESTIMONIALS:START -->';
+  const END = '<!-- HOME-TESTIMONIALS:END -->';
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const a = html.indexOf(START);
+  const b = html.indexOf(END);
+  if (a === -1 || b === -1 || b < a) {
+    console.warn('[inject-content] index.html: HOME-TESTIMONIALS markers not found — nothing rendered');
+    return;
+  }
+  const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  const body = renderHomeTestimonials(data, 3);
+  const next = html.slice(0, a + START.length) + '\n' + body + '\n        ' + html.slice(b);
+  if (next !== html) fs.writeFileSync(htmlPath, next);
+  console.log('[inject-content] index.html: rendered home testimonials');
+}
+
+renderHomeTestimonialsStrip();
