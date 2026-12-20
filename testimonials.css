@@ -228,23 +228,6 @@
 .t-empty h2{ max-width: none; }
 .t-empty p{ max-width: 52ch; margin: 0 auto; }
 
-/* ---------- Share your experience ---------- */
-.t-share{ padding: 0; }
-.t-spot-section + .t-share{ margin-top: -8px; }
-.t-share-card{
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 32px 48px;
-  background: var(--sand);
-  border-radius: var(--radius-lg);
-  padding: 44px 48px;
-}
-.t-share-copy{ flex: 1 1 360px; max-width: 560px; }
-.t-share-copy h2{ max-width: none; margin-bottom: 0.4em; }
-.t-share-copy p:last-child{ margin-bottom: 0; }
-.t-share-actions{ display: flex; flex-wrap: wrap; gap: 14px; }
-.t-share-actions .btn svg{ transition: none; }
-.t-share-actions .btn:hover svg{ transform: none; }
-
 /* ---------- Video pop-up ---------- */
 .vm{
   position: fixed; inset: 0; z-index: 400;
@@ -296,9 +279,6 @@
   .t-spot::before{ font-size: 6rem; right: 18px; top: -8px; }
   .t-grid-section{ padding: 52px 0 52px; }
   .t-grid{ grid-template-columns: 1fr; }
-  .t-share-card{ padding: 32px 22px; }
-  .t-share-actions{ width: 100%; flex-direction: column; }
-  .t-share-actions .btn{ justify-content: center; white-space: normal; }
   .t-stats-inner{ gap: 10px 32px; }
   .vm{ padding: 16px; }
   .vm-close{ top: -46px; }
